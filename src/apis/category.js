@@ -21,7 +21,7 @@ export const getCategoryAPI = (id) => {
  * @return {*}
  */
 export const getCategoryFilterAPI = (id) => {
-    return http({
+    return request({
         url: '/category/sub/filter',
         params: {
             id
