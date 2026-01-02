@@ -2,6 +2,7 @@
 import { getDetail } from "@/apis/detail";
 import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
+import DetailHot from "./components/DetailHot.vue";
 
 const route = useRoute();
 const goods = ref({});
@@ -60,7 +61,6 @@ onMounted(() => getGoods());
                 </li>
               </ul>
             </div>
-            ...
           </div>
           <div class="goods-footer">
             <div class="goods-article">
@@ -81,6 +81,11 @@ onMounted(() => getGoods());
                   <img v-for="img in goods.details.pictures" v-img-lazy="img" :key="img" alt="" />
                 </div>
               </div>
+            </div>
+            <!-- 24热榜 + 专题推荐 -->
+            <div class="goods-aside">
+              <DetailHot :hot-type="1" />
+              <DetailHot :hot-type="2" />
             </div>
           </div>
         </div>
