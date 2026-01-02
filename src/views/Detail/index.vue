@@ -36,7 +36,6 @@ onMounted(() => getGoods());
         <div>
           <div class="goods-info">
             <div class="media">
-
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -61,6 +60,40 @@ onMounted(() => getGoods());
                 </li>
               </ul>
             </div>
+            <div class="spec">
+              <!-- 商品信息区 -->
+              <p class="g-name"> {{ goods.name }} </p>
+              <p class="g-desc"> {{ goods.desc }} </p>
+              <p class="g-price">
+                <span>{{ goods.price }}</span>
+                <span> {{ goods.oldPrice }}</span>
+              </p>
+              <div class="g-service">
+                <dl>
+                  <dt>促销</dt>
+                  <dd>12月好物放送，App领券购买直降120元</dd>
+                </dl>
+                <dl>
+                  <dt>服务</dt>
+                  <dd>
+                    <span>无忧退货</span>
+                    <span>快速退款</span>
+                    <span>免费包邮</span>
+                    <a href="javascript:;">了解详情</a>
+                  </dd>
+                </dl>
+              </div>
+              <!-- sku组件 -->
+
+              <!-- 数据组件 -->
+
+              <!-- 按钮组件 -->
+              <div>
+                <el-button size="large" class="btn">
+                  加入购物车
+                </el-button>
+              </div>
+            </div>
           </div>
           <div class="goods-footer">
             <div class="goods-article">
@@ -84,8 +117,8 @@ onMounted(() => getGoods());
             </div>
             <!-- 24热榜 + 专题推荐 -->
             <div class="goods-aside">
-              <DetailHot :hot-type="1" />
-              <DetailHot :hot-type="2" />
+              <DetailHot :type="1" />
+              <DetailHot :type="2" />
             </div>
           </div>
         </div>
