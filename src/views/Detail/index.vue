@@ -4,6 +4,7 @@ import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import DetailHot from "./components/DetailHot.vue";
 import ImageView from "@/components/ImageView/index.vue";
+import XtxSku from '@/components/XtxSku/index.vue'
 
 const route = useRoute();
 const goods = ref({});
@@ -38,7 +39,7 @@ onMounted(() => getGoods());
           <div class="goods-info">
             <div class="media">
               <!-- 图片预览区 -->
-              <ImageView :image-list="goods.mainPictures"/>
+              <ImageView :image-list="goods.mainPictures" />
               <!-- 统计数量 -->
               <ul class="goods-sales">
                 <li>
@@ -87,6 +88,8 @@ onMounted(() => getGoods());
                 </dl>
               </div>
               <!-- sku组件 -->
+              <!-- sku组件 -->
+              <XtxSku :goods="goods" />
 
               <!-- 数据组件 -->
 
